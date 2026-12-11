@@ -434,33 +434,48 @@ h3 { font-size: var(--t-lead); letter-spacing: -0.015em; line-height: 1.15; font
 .modulo__esito:empty { display: none; }
 .modulo__esito { font-weight: 500; color: var(--blu); }
 
-/* Piè di pagina */
-.piede {
-  display: grid;
-  gap: clamp(64px, 12vh, 140px);
-  padding: 56px var(--margine) 28px;
-  background: var(--blu-profondo);
-  color: var(--tenue-su-scuro);
-  font-size: var(--t-piccolo);
-}
-.piede__colonne { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px var(--colonna-gap); }
-.piede__colonne ul { display: grid; gap: 6px; }
-.piede__colonne > * { min-width: 0; overflow-wrap: anywhere; }
-.piede__primo { margin-bottom: 10px; color: var(--carta); font-weight: 500; }
+/* Piè di pagina: logo e indirizzo a sinistra, colonne a destra, fascia legale in fondo */
+.piede { background: var(--blu); color: var(--chiaro-su-scuro); font-size: var(--t-piccolo); }
 .piede a { text-decoration: none; }
 .piede a:hover { color: var(--carta); text-decoration: underline; }
-.piede__nome {
-  margin: 0 -0.04em;
-  color: var(--carta);
-  font-size: 18.6vw;
-  font-weight: 400;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
+.piede__corpo {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--colonna-gap);
+  row-gap: 48px;
+  padding: clamp(56px, 7vw, 96px) var(--margine);
 }
-.piede__legale { display: grid; gap: 8px; }
+.piede__azienda { grid-column: 1 / 6; display: grid; gap: 20px; align-content: start; }
+.piede__marchio {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  justify-self: start;
+  color: var(--carta);
+  font-size: var(--t-lead);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.piede__marchio:hover { text-decoration: none; }
+.piede__simbolo { display: grid; place-items: center; width: 56px; height: 56px; background: var(--carta); }
+.piede__simbolo img { width: auto; height: 34px; }
+.piede__motto { color: var(--carta); font-size: var(--t-corpo); }
+.piede address { line-height: 1.6; }
+.piede address strong { color: var(--carta); font-weight: 500; }
+.piede__colonna { grid-column: span 2; min-width: 0; }
+.piede__colonna:nth-child(2) { grid-column: 7 / 9; }
+.piede__colonna:last-child { grid-column: 11 / 13; }
+.piede__titolo { margin-bottom: 14px; color: var(--carta); font-weight: 500; }
+.piede__colonna ul { display: grid; gap: 8px; }
+.piede__colonna li { overflow-wrap: anywhere; }
+.piede__legale {
+  display: grid;
+  gap: 8px;
+  padding: 24px var(--margine) 28px;
+  background: var(--blu-profondo);
+  color: var(--tenue-su-scuro);
+}
 .piede__legale p { max-width: 58ch; }
-.piede__crediti { max-width: 58ch; }
 .piede__crediti a { text-decoration: underline; }
 
 /* Telefono e tablet */
@@ -499,8 +514,11 @@ h3 { font-size: var(--t-lead); letter-spacing: -0.015em; line-height: 1.15; font
   .contatti__foto { position: relative; height: 70svh; }
   .scheda { width: auto; margin: -80px 16px 0; padding: 28px 20px; }
 
-  .piede__colonne { grid-template-columns: 1fr 1fr; }
-  .piede { gap: 56px; }
+  .piede__corpo { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .piede__azienda { grid-column: 1 / -1; }
+  .piede__colonna,
+  .piede__colonna:nth-child(2),
+  .piede__colonna:last-child { grid-column: auto; }
 }
 
 /* Movimento: solo con JavaScript attivo e se l'utente non chiede di ridurlo */
