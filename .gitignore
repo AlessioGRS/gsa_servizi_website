@@ -1,0 +1,8 @@
+# Istruzioni e file di lavoro locali, da non pubblicare
+CLAUDE.md
+.claude/
+.taste-skill/
+docs/
+
+# Python
+__pycache__/
