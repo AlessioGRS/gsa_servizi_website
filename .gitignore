@@ -4,5 +4,8 @@ CLAUDE.md
 .taste-skill/
 docs/
 
+# Screenshot di riferimento appoggiati nella cartella
+/Screenshot*.png
+
 # Python
 __pycache__/
