@@ -132,63 +132,62 @@
   });
 })();
 
-// Galleria dei progetti: frecce, puntini e tastiera.
+// Galleria dei progetti: frecce, conteggio e tastiera.
 // Senza JavaScript la galleria resta una fila di foto da scorrere di lato.
 (function () {
   "use strict";
   var carosello = document.querySelector("[data-carosello]");
   if (!carosello) return;
   var binario = carosello.querySelector("[data-binario]");
-  var diapositive = binario.children;
-  var comandi = carosello.querySelector("[data-comandi]");
-  var contenitorePunti = carosello.querySelector("[data-punti]");
+  var diapositive = Array.prototype.slice.call(binario.children);
+  var conto = carosello.querySelector("[data-conto]");
   var precedente = carosello.querySelector("[data-precedente]");
   var successivo = carosello.querySelector("[data-successivo]");
-  var punti = [];
+  var corrente = 0;
 
   if (diapositive.length < 2) return;
-  comandi.hidden = false;
+  carosello.querySelector("[data-comandi]").hidden = false;
 
-  Array.prototype.forEach.call(diapositive, function (_, i) {
-    var punto = document.createElement("button");
-    punto.type = "button";
-    punto.className = "carosello__punto";
-    punto.setAttribute("aria-label", "Vai al progetto " + (i + 1));
-    punto.addEventListener("click", function () { vaiA(i); });
-    contenitorePunti.appendChild(punto);
-    punti.push(punto);
-  });
+  // Posizione di scorrimento che porta la foto i al margine sinistro
+  // (le ultime si fermano dove finisce la fila)
+  function posizione(i) {
+    var fine = binario.scrollWidth - binario.clientWidth;
+    return Math.min(diapositive[i].offsetLeft - diapositive[0].offsetLeft, fine);
+  }
 
-  function attuale() {
-    return Math.round(binario.scrollLeft / binario.clientWidth);
+  function mostra(i) {
+    corrente = Math.max(0, Math.min(diapositive.length - 1, i));
+    conto.textContent = corrente + 1 + " di " + diapositive.length;
+    precedente.disabled = corrente === 0;
+    successivo.disabled = corrente === diapositive.length - 1;
+    diapositive.forEach(function (d, n) { d.classList.toggle("fuori", n !== corrente); });
   }
 
   function vaiA(i) {
-    i = Math.max(0, Math.min(diapositive.length - 1, i));
-    binario.scrollTo({ left: i * binario.clientWidth });
+    mostra(i);
+    binario.scrollTo({ left: posizione(corrente) });
   }
 
-  function aggiorna() {
-    var i = attuale();
-    punti.forEach(function (punto, n) {
-      punto.setAttribute("aria-current", n === i ? "true" : "false");
-    });
-    precedente.disabled = i === 0;
-    successivo.disabled = i === diapositive.length - 1;
-  }
-
-  precedente.addEventListener("click", function () { vaiA(attuale() - 1); });
-  successivo.addEventListener("click", function () { vaiA(attuale() + 1); });
+  precedente.addEventListener("click", function () { vaiA(corrente - 1); });
+  successivo.addEventListener("click", function () { vaiA(corrente + 1); });
   binario.addEventListener("keydown", function (evento) {
-    if (evento.key === "ArrowLeft") { evento.preventDefault(); vaiA(attuale() - 1); }
-    if (evento.key === "ArrowRight") { evento.preventDefault(); vaiA(attuale() + 1); }
+    if (evento.key === "ArrowLeft") { evento.preventDefault(); vaiA(corrente - 1); }
+    if (evento.key === "ArrowRight") { evento.preventDefault(); vaiA(corrente + 1); }
   });
 
+  // Dopo uno scorrimento con il dito o il mouse: la foto corrente è la più vicina al margine
   var attesa;
   binario.addEventListener("scroll", function () {
     clearTimeout(attesa);
-    attesa = setTimeout(aggiorna, 60);
+    attesa = setTimeout(function () {
+      var vicina = 0;
+      diapositive.forEach(function (_, i) {
+        var scarto = Math.abs(posizione(i) - binario.scrollLeft);
+        if (scarto < Math.abs(posizione(vicina) - binario.scrollLeft)) vicina = i;
+      });
+      mostra(vicina);
+    }, 120);
   }, { passive: true });
-  window.addEventListener("resize", function () { vaiA(attuale()); });
-  aggiorna();
+  window.addEventListener("resize", function () { vaiA(corrente); });
+  mostra(0);
 })();

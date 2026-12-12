@@ -25,23 +25,24 @@ USCITA = RADICE / "assets" / "img"
 PREDEFINITE = [640, 1024, 1600]
 LARGHEZZE = {
     "hero-impianto": [960, 1600, 2400],
-    "contatti-macerata": [960, 1600, 2400],
-    "numeri-struttura": [640, 1024, 1600, 2000],
+    "chi-siamo-macerata": [960, 1600, 2400],
+    "servizio-realizzazione": [640, 1024],
+    "servizio-manutenzione": [640, 1024],
+    "servizio-trattamento": [640, 1024],
 }
 
 # Ritaglio opzionale: rapporto larghezza/altezza e punto da tenere al centro (0-1).
 RITAGLI = {
-    "servizio-realizzazione": (4 / 5, (0.5, 0.45)),
-    "servizio-manutenzione": (3 / 2, (0.45, 0.5)),
-    "servizio-trattamento": (1, (0.6, 0.5)),
+    "servizio-realizzazione": (3 / 2, (0.5, 0.5)),
+    "servizio-manutenzione": (3 / 2, (0.5, 0.48)),
+    "servizio-trattamento": (3 / 2, (0.5, 0.5)),
     "servizio-energia": (3 / 2, (0.5, 0.5)),
     "progetto-1": (3 / 2, (0.5, 0.5)),
-    "progetto-2": (3 / 2, (0.5, 0.5)),
+    "progetto-2": (3 / 2, (0.5, 0.6)),
     "progetto-3": (3 / 2, (0.55, 0.6)),
     "progetto-4": (3 / 2, (0.5, 0.5)),
     "progetto-5": (3 / 2, (0.5, 0.5)),
-    "numeri-struttura": (1, (0.5, 0.55)),
-    "chi-siamo-macerata": (16 / 10, (0.5, 0.5)),
+    "chi-siamo-macerata": (1.9, (0.5, 0.45)),
 }
 
 

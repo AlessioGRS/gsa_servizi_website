@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GSA Servizi - Macchine e impianti per energia e ambiente, Macerata</title>
   <meta name="description" content="GSA Servizi S.r.l. realizza e mantiene macchine e attrezzature per il trattamento dei rifiuti e il recupero di energia. Sede a Macerata.">
+  <!-- BOZZA: togliere questa riga alla pubblicazione, serve a non far indicizzare l'anteprima -->
+  <meta name="robots" content="noindex">
   <link rel="canonical" href="https://www.gsa-servizi.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -65,7 +67,6 @@
           <li><a href="#chi-siamo">Chi siamo</a></li>
           <li><a href="#servizi">Servizi</a></li>
           <li><a href="#progetti">Progetti</a></li>
-          <li><a href="#contatti">Contatti</a></li>
         </ul>
         <a class="pulsante pulsante--piccolo" href="#contatti">Contattaci</a>
       </nav>
@@ -95,68 +96,47 @@
       </div>
     </section>
 
-    <!-- NUMERI CHIAVE. Per un numero animato scrivere la cifra in data-conta (es. data-conta="45")
+    <!-- NUMERI CHIAVE. [DA CONFERMARE]: a parte il 2016, le cifre sono inventate per la bozza. Per un numero animato scrivere la cifra in data-conta (es. data-conta="45")
          e la stessa cifra come testo. -->
     <section class="numeri" id="numeri" aria-labelledby="numeri-titolo">
-      <h2 class="numeri__titolo" id="numeri-titolo" data-entra>GSA in numeri</h2>
-      <div class="numeri__mosaico">
-        <figure class="numeri__foto">
-          <picture>
-            <source type="image/webp" srcset="assets/img/numeri-struttura-640.webp 640w, assets/img/numeri-struttura-1024.webp 1024w, assets/img/numeri-struttura-1600.webp 1600w" sizes="(min-width: 800px) 50vw, 100vw">
-            <img src="assets/img/numeri-struttura-1024.jpg" srcset="assets/img/numeri-struttura-640.jpg 640w, assets/img/numeri-struttura-1024.jpg 1024w, assets/img/numeri-struttura-1600.jpg 1600w" sizes="(min-width: 800px) 50vw, 100vw" width="640" height="640" loading="lazy" alt="Struttura in acciaio sollevata da una gru durante il montaggio">
-          </picture>
-        </figure>
-        <dl class="numeri__tessere">
-          <div class="tessera tessera--blu" data-entra>
-            <dt class="tessera__cifra">2016</dt>
-            <dd>anno di fondazione, a Macerata</dd>
-          </div>
-          <div class="tessera tessera--grafite" data-entra>
-            <!-- [NUMERO IMPIANTI] -->
-            <dt class="tessera__cifra"><span data-conta="">[N]</span></dt>
-            <dd>impianti seguiti</dd>
-          </div>
-          <div class="tessera tessera--profondo" data-entra>
-            <!-- [NUMERO INTERVENTI] -->
-            <dt class="tessera__cifra"><span data-conta="">[N]</span></dt>
-            <dd>interventi di manutenzione all'anno</dd>
-          </div>
-          <div class="tessera tessera--chiaro" data-entra>
-            <!-- [TONNELLATE TRATTATE] -->
-            <dt class="tessera__cifra"><span data-conta="">[N]</span>&nbsp;t</dt>
-            <dd>di rifiuti trattati all'anno</dd>
-          </div>
-        </dl>
-      </div>
+      <h2 class="solo-lettori" id="numeri-titolo">GSA in numeri</h2>
+      <dl class="numeri__fascia">
+        <div class="tessera tessera--blu">
+          <dt class="tessera__cifra">2016</dt>
+          <dd>anno di fondazione, a Macerata</dd>
+        </div>
+        <div class="tessera tessera--grafite">
+          <!-- [DA CONFERMARE] -->
+          <dt class="tessera__cifra"><span data-conta="45">45</span></dt>
+          <dd>impianti seguiti</dd>
+        </div>
+        <div class="tessera tessera--profondo">
+          <!-- [DA CONFERMARE] -->
+          <dt class="tessera__cifra"><span data-conta="320">320</span></dt>
+          <dd>interventi di manutenzione all'anno</dd>
+        </div>
+        <div class="tessera tessera--chiaro">
+          <!-- [DA CONFERMARE] -->
+          <dt class="tessera__cifra"><span data-conta="60">60</span></dt>
+          <dd>macchine e attrezzature realizzate</dd>
+        </div>
+      </dl>
     </section>
 
+    <!-- BOZZA: avviso da togliere quando arrivano i dati e le foto di GSA. -->
+    <p class="avviso-bozza"><strong>Bozza.</strong> Numeri, progetti e foto sono esempi, da sostituire con quelli veri.</p>
+
     <section class="chi-siamo" id="chi-siamo" aria-labelledby="chi-siamo-titolo">
-      <div class="chi-siamo__testa">
-        <h2 id="chi-siamo-titolo" data-entra>Chi siamo</h2>
-        <p class="introduzione" data-entra>Nata a Macerata nel 2016 per offrire un servizio alle imprese dello smaltimento rifiuti, GSA Servizi oggi realizza e mantiene macchine e attrezzature per il settore ambientale.</p>
+      <div class="chi-siamo__foto">
+        <picture>
+          <source type="image/webp" srcset="assets/img/chi-siamo-macerata-960.webp 960w, assets/img/chi-siamo-macerata-1600.webp 1600w, assets/img/chi-siamo-macerata-2400.webp 2400w" sizes="(min-width: 800px) 110vw, 420vw">
+          <img src="assets/img/chi-siamo-macerata-1600.jpg" srcset="assets/img/chi-siamo-macerata-960.jpg 960w, assets/img/chi-siamo-macerata-1600.jpg 1600w, assets/img/chi-siamo-macerata-2400.jpg 2400w" sizes="(min-width: 800px) 110vw, 420vw" width="1600" height="842" loading="lazy" alt="Il centro storico di Macerata visto dalle colline">
+        </picture>
       </div>
-      <div class="chi-siamo__mosaico">
-        <figure class="chi-siamo__foto" data-entra>
-          <picture>
-            <source type="image/webp" srcset="assets/img/chi-siamo-macerata-640.webp 640w, assets/img/chi-siamo-macerata-1024.webp 1024w, assets/img/chi-siamo-macerata-1600.webp 1600w" sizes="(min-width: 800px) 64vw, 100vw">
-            <img src="assets/img/chi-siamo-macerata-1024.jpg" srcset="assets/img/chi-siamo-macerata-640.jpg 640w, assets/img/chi-siamo-macerata-1024.jpg 1024w, assets/img/chi-siamo-macerata-1600.jpg 1600w" sizes="(min-width: 800px) 64vw, 100vw" width="640" height="400" loading="lazy" alt="Il centro storico di Macerata visto dalle colline">
-          </picture>
-          <p class="chi-siamo__nota">Negli anni abbiamo maturato esperienza nel trattamento e nel recupero di energia dai rifiuti. Oggi sviluppiamo progetti per l'energia verde e l'efficienza energetica.</p>
-        </figure>
-        <div class="chi-siamo__lato" data-entra>
-          <div class="chi-siamo__simbolo">
-            <picture>
-              <source srcset="assets/img/logo-simbolo-192.webp" type="image/webp">
-              <img src="assets/img/logo-simbolo-192.png" width="223" height="192" loading="lazy" alt="Il simbolo di GSA Servizi">
-            </picture>
-          </div>
-          <dl class="fatti">
-            <div><dt>Fondata nel</dt><dd>2016</dd></div>
-            <div><dt>Sede</dt><dd>Macerata</dd></div>
-            <div><dt>Settore</dt><dd>Ambiente</dd></div>
-            <div><dt>Obiettivo</dt><dd>Sviluppo sostenibile</dd></div>
-          </dl>
-        </div>
+      <h2 id="chi-siamo-titolo" data-entra>Chi siamo</h2>
+      <div class="chi-siamo__testo" data-entra>
+        <p class="introduzione">Nata a Macerata nel 2016 per offrire un servizio alle imprese dello smaltimento rifiuti, GSA Servizi oggi realizza e mantiene macchine e attrezzature per il settore ambientale.</p>
+        <p>Negli anni abbiamo maturato esperienza nel trattamento e nel recupero di energia dai rifiuti. Oggi sviluppiamo progetti per l'energia verde e l'efficienza energetica.</p>
       </div>
     </section>
 
@@ -171,10 +151,10 @@
             <h3>Realizzazione di macchine</h3>
             <p>Costruiamo macchine e attrezzature per il settore ambientale, per il trattamento dei rifiuti e il recupero di energia.</p>
           </div>
-          <figure class="servizio__foto servizio__foto--alta" data-entra>
+          <figure class="servizio__foto" data-entra>
             <picture>
-              <source type="image/webp" srcset="assets/img/servizio-realizzazione-640.webp 640w, assets/img/servizio-realizzazione-1024.webp 1024w" sizes="(min-width: 800px) 22vw, 100vw">
-              <img src="assets/img/servizio-realizzazione-640.jpg" srcset="assets/img/servizio-realizzazione-640.jpg 640w, assets/img/servizio-realizzazione-1024.jpg 1024w" sizes="(min-width: 800px) 22vw, 100vw" width="640" height="800" loading="lazy" alt="Struttura metallica sollevata accanto a un silo durante il montaggio">
+              <source type="image/webp" srcset="assets/img/servizio-realizzazione-640.webp 640w, assets/img/servizio-realizzazione-1024.webp 1024w" sizes="(min-width: 800px) 30vw, 100vw">
+              <img src="assets/img/servizio-realizzazione-640.jpg" srcset="assets/img/servizio-realizzazione-640.jpg 640w, assets/img/servizio-realizzazione-1024.jpg 1024w" sizes="(min-width: 800px) 30vw, 100vw" width="640" height="427" loading="lazy" alt="Saldatore al lavoro su una struttura in acciaio">
             </picture>
             <span class="servizio__icona" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icona-ingranaggio"/></svg></span>
           </figure>
@@ -184,10 +164,10 @@
             <h3>Manutenzione</h3>
             <p>Seguiamo macchine e attrezzature nel tempo, con interventi che le mantengono efficienti e in funzione.</p>
           </div>
-          <figure class="servizio__foto servizio__foto--larga" data-entra>
+          <figure class="servizio__foto" data-entra>
             <picture>
-              <source type="image/webp" srcset="assets/img/servizio-manutenzione-640.webp 640w, assets/img/servizio-manutenzione-1024.webp 1024w" sizes="(min-width: 800px) 28vw, 100vw">
-              <img src="assets/img/servizio-manutenzione-640.jpg" srcset="assets/img/servizio-manutenzione-640.jpg 640w, assets/img/servizio-manutenzione-1024.jpg 1024w" sizes="(min-width: 800px) 28vw, 100vw" width="640" height="427" loading="lazy" alt="Tecnico al lavoro sull'impianto elettrico di una macchina">
+              <source type="image/webp" srcset="assets/img/servizio-manutenzione-640.webp 640w, assets/img/servizio-manutenzione-1024.webp 1024w" sizes="(min-width: 800px) 30vw, 100vw">
+              <img src="assets/img/servizio-manutenzione-640.jpg" srcset="assets/img/servizio-manutenzione-640.jpg 640w, assets/img/servizio-manutenzione-1024.jpg 1024w" sizes="(min-width: 800px) 30vw, 100vw" width="640" height="427" loading="lazy" alt="Mano che regola una macchina utensile in officina">
             </picture>
             <span class="servizio__icona" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icona-chiave"/></svg></span>
           </figure>
@@ -197,10 +177,10 @@
             <h3>Trattamento dei rifiuti</h3>
             <p>Sviluppiamo sistemi per il trattamento del rifiuto, il campo da cui è nata la nostra attività.</p>
           </div>
-          <figure class="servizio__foto servizio__foto--quadrata" data-entra>
+          <figure class="servizio__foto" data-entra>
             <picture>
-              <source type="image/webp" srcset="assets/img/servizio-trattamento-640.webp 640w, assets/img/servizio-trattamento-1024.webp 1024w" sizes="(min-width: 800px) 18vw, 100vw">
-              <img src="assets/img/servizio-trattamento-640.jpg" srcset="assets/img/servizio-trattamento-640.jpg 640w, assets/img/servizio-trattamento-1024.jpg 1024w" sizes="(min-width: 800px) 18vw, 100vw" width="640" height="640" loading="lazy" alt="Nastro trasportatore e balle di materiale in un impianto di recupero">
+              <source type="image/webp" srcset="assets/img/servizio-trattamento-640.webp 640w, assets/img/servizio-trattamento-1024.webp 1024w" sizes="(min-width: 800px) 30vw, 100vw">
+              <img src="assets/img/servizio-trattamento-640.jpg" srcset="assets/img/servizio-trattamento-640.jpg 640w, assets/img/servizio-trattamento-1024.jpg 1024w" sizes="(min-width: 800px) 30vw, 100vw" width="640" height="427" loading="lazy" alt="Nastro trasportatore e balle di materiale in un impianto di recupero">
             </picture>
             <span class="servizio__icona" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icona-ciclo"/></svg></span>
           </figure>
@@ -210,10 +190,10 @@
             <h3>Energia ed efficienza</h3>
             <p>Progetti per l'energia verde e l'efficienza energetica, a partire dal recupero di energia dai rifiuti.</p>
           </div>
-          <figure class="servizio__foto servizio__foto--larga" data-entra>
+          <figure class="servizio__foto" data-entra>
             <picture>
-              <source type="image/webp" srcset="assets/img/servizio-energia-640.webp 640w, assets/img/servizio-energia-1024.webp 1024w, assets/img/servizio-energia-1600.webp 1600w" sizes="(min-width: 800px) 28vw, 100vw">
-              <img src="assets/img/servizio-energia-640.jpg" srcset="assets/img/servizio-energia-640.jpg 640w, assets/img/servizio-energia-1024.jpg 1024w, assets/img/servizio-energia-1600.jpg 1600w" sizes="(min-width: 800px) 28vw, 100vw" width="640" height="427" loading="lazy" alt="Motore di un cogeneratore all'interno del suo alloggiamento">
+              <source type="image/webp" srcset="assets/img/servizio-energia-640.webp 640w, assets/img/servizio-energia-1024.webp 1024w, assets/img/servizio-energia-1600.webp 1600w" sizes="(min-width: 800px) 30vw, 100vw">
+              <img src="assets/img/servizio-energia-640.jpg" srcset="assets/img/servizio-energia-640.jpg 640w, assets/img/servizio-energia-1024.jpg 1024w, assets/img/servizio-energia-1600.jpg 1600w" sizes="(min-width: 800px) 30vw, 100vw" width="640" height="427" loading="lazy" alt="Motore di un cogeneratore all'interno del suo alloggiamento">
             </picture>
             <span class="servizio__icona" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icona-fulmine"/></svg></span>
           </figure>
@@ -222,115 +202,106 @@
     </section>
 
     <!-- PROGETTI. Ogni progetto è un <li class="diapositiva">: foto, nome e una riga di descrizione.
-         Per aggiungerne uno basta copiare un <li>; puntini e frecce si aggiornano da soli. -->
-    <section class="progetti" id="progetti" aria-labelledby="progetti-titolo">
-      <div class="progetti__testo">
-        <h2 id="progetti-titolo" data-entra>Progetti</h2>
-        <p class="introduzione" data-entra>Alcuni degli impianti e delle macchine che abbiamo realizzato o seguito.</p>
-        <a class="collegamento" href="#contatti" data-entra>Parlaci del tuo impianto</a>
-      </div>
-      <div class="carosello" data-carosello data-entra>
-        <ul class="carosello__binario" tabindex="0" aria-label="Galleria dei progetti" data-binario>
-          <li class="diapositiva" role="group" aria-roledescription="progetto" aria-label="1 di 5">
-            <picture>
-              <source type="image/webp" srcset="assets/img/progetto-1-640.webp 640w, assets/img/progetto-1-1024.webp 1024w, assets/img/progetto-1-1600.webp 1600w" sizes="(min-width: 800px) 56vw, 100vw">
-              <img src="assets/img/progetto-1-1024.jpg" srcset="assets/img/progetto-1-640.jpg 640w, assets/img/progetto-1-1024.jpg 1024w, assets/img/progetto-1-1600.jpg 1600w" sizes="(min-width: 800px) 56vw, 100vw" width="640" height="427" loading="lazy" alt="[DESCRIZIONE FOTO PROGETTO 1]">
-            </picture>
-            <div class="diapositiva__testo">
-              <h3>[NOME PROGETTO 1]</h3>
-              <p>[Descrizione del progetto in una riga: luogo, tipo di intervento, anno]</p>
-            </div>
-          </li>
-          <li class="diapositiva" role="group" aria-roledescription="progetto" aria-label="2 di 5">
-            <picture>
-              <source type="image/webp" srcset="assets/img/progetto-2-640.webp 640w, assets/img/progetto-2-1024.webp 1024w, assets/img/progetto-2-1600.webp 1600w" sizes="(min-width: 800px) 56vw, 100vw">
-              <img src="assets/img/progetto-2-1024.jpg" srcset="assets/img/progetto-2-640.jpg 640w, assets/img/progetto-2-1024.jpg 1024w, assets/img/progetto-2-1600.jpg 1600w" sizes="(min-width: 800px) 56vw, 100vw" width="640" height="427" loading="lazy" alt="[DESCRIZIONE FOTO PROGETTO 2]">
-            </picture>
-            <div class="diapositiva__testo">
-              <h3>[NOME PROGETTO 2]</h3>
-              <p>[Descrizione del progetto in una riga]</p>
-            </div>
-          </li>
-          <li class="diapositiva" role="group" aria-roledescription="progetto" aria-label="3 di 5">
-            <picture>
-              <source type="image/webp" srcset="assets/img/progetto-3-640.webp 640w, assets/img/progetto-3-1024.webp 1024w, assets/img/progetto-3-1600.webp 1600w" sizes="(min-width: 800px) 56vw, 100vw">
-              <img src="assets/img/progetto-3-1024.jpg" srcset="assets/img/progetto-3-640.jpg 640w, assets/img/progetto-3-1024.jpg 1024w, assets/img/progetto-3-1600.jpg 1600w" sizes="(min-width: 800px) 56vw, 100vw" width="640" height="427" loading="lazy" alt="[DESCRIZIONE FOTO PROGETTO 3]">
-            </picture>
-            <div class="diapositiva__testo">
-              <h3>[NOME PROGETTO 3]</h3>
-              <p>[Descrizione del progetto in una riga]</p>
-            </div>
-          </li>
-          <li class="diapositiva" role="group" aria-roledescription="progetto" aria-label="4 di 5">
-            <picture>
-              <source type="image/webp" srcset="assets/img/progetto-4-640.webp 640w, assets/img/progetto-4-1024.webp 1024w, assets/img/progetto-4-1600.webp 1600w" sizes="(min-width: 800px) 56vw, 100vw">
-              <img src="assets/img/progetto-4-1024.jpg" srcset="assets/img/progetto-4-640.jpg 640w, assets/img/progetto-4-1024.jpg 1024w, assets/img/progetto-4-1600.jpg 1600w" sizes="(min-width: 800px) 56vw, 100vw" width="640" height="427" loading="lazy" alt="[DESCRIZIONE FOTO PROGETTO 4]">
-            </picture>
-            <div class="diapositiva__testo">
-              <h3>[NOME PROGETTO 4]</h3>
-              <p>[Descrizione del progetto in una riga]</p>
-            </div>
-          </li>
-          <li class="diapositiva" role="group" aria-roledescription="progetto" aria-label="5 di 5">
-            <picture>
-              <source type="image/webp" srcset="assets/img/progetto-5-640.webp 640w, assets/img/progetto-5-1024.webp 1024w, assets/img/progetto-5-1600.webp 1600w" sizes="(min-width: 800px) 56vw, 100vw">
-              <img src="assets/img/progetto-5-1024.jpg" srcset="assets/img/progetto-5-640.jpg 640w, assets/img/progetto-5-1024.jpg 1024w, assets/img/progetto-5-1600.jpg 1600w" sizes="(min-width: 800px) 56vw, 100vw" width="640" height="427" loading="lazy" alt="[DESCRIZIONE FOTO PROGETTO 5]">
-            </picture>
-            <div class="diapositiva__testo">
-              <h3>[NOME PROGETTO 5]</h3>
-              <p>[Descrizione del progetto in una riga]</p>
-            </div>
-          </li>
-        </ul>
+         Per aggiungerne uno basta copiare un <li>; frecce e conteggio si aggiornano da soli. -->
+    <section class="progetti" id="progetti" aria-labelledby="progetti-titolo" data-carosello>
+      <div class="progetti__testa" data-entra>
+        <div class="progetti__testo">
+          <h2 id="progetti-titolo">Progetti</h2>
+          <p class="introduzione">Alcuni degli impianti e delle macchine che abbiamo realizzato o seguito.</p>
+        </div>
         <div class="carosello__comandi" data-comandi hidden>
-          <div class="carosello__punti" data-punti></div>
-          <div class="carosello__frecce">
-            <button type="button" class="carosello__freccia" data-precedente aria-label="Progetto precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button>
-            <button type="button" class="carosello__freccia" data-successivo aria-label="Progetto successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4z"/></svg></button>
-          </div>
+          <p class="carosello__conto" aria-live="polite" data-conto></p>
+          <button type="button" class="carosello__freccia" data-precedente aria-label="Progetto precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button>
+          <button type="button" class="carosello__freccia" data-successivo aria-label="Progetto successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4z"/></svg></button>
         </div>
       </div>
+      <ul class="carosello__binario" tabindex="0" aria-label="Galleria dei progetti" data-binario data-entra>
+        <li class="diapositiva" role="group" aria-roledescription="progetto" aria-label="1 di 5">
+          <picture>
+            <source type="image/webp" srcset="assets/img/progetto-1-640.webp 640w, assets/img/progetto-1-1024.webp 1024w, assets/img/progetto-1-1600.webp 1600w" sizes="(min-width: 800px) 62vw, 86vw">
+            <img src="assets/img/progetto-1-1024.jpg" srcset="assets/img/progetto-1-640.jpg 640w, assets/img/progetto-1-1024.jpg 1024w, assets/img/progetto-1-1600.jpg 1600w" sizes="(min-width: 800px) 62vw, 86vw" width="640" height="427" loading="lazy" alt="[DESCRIZIONE FOTO PROGETTO 1]">
+          </picture>
+          <div class="diapositiva__testo">
+            <h3>[NOME PROGETTO 1]</h3>
+            <p>[Descrizione del progetto in una riga: luogo, tipo di intervento, anno]</p>
+          </div>
+        </li>
+        <li class="diapositiva" role="group" aria-roledescription="progetto" aria-label="2 di 5">
+          <picture>
+            <source type="image/webp" srcset="assets/img/progetto-2-640.webp 640w, assets/img/progetto-2-1024.webp 1024w, assets/img/progetto-2-1600.webp 1600w" sizes="(min-width: 800px) 62vw, 86vw">
+            <img src="assets/img/progetto-2-1024.jpg" srcset="assets/img/progetto-2-640.jpg 640w, assets/img/progetto-2-1024.jpg 1024w, assets/img/progetto-2-1600.jpg 1600w" sizes="(min-width: 800px) 62vw, 86vw" width="640" height="427" loading="lazy" alt="[DESCRIZIONE FOTO PROGETTO 2]">
+          </picture>
+          <div class="diapositiva__testo">
+            <h3>[NOME PROGETTO 2]</h3>
+            <p>[Descrizione del progetto in una riga]</p>
+          </div>
+        </li>
+        <li class="diapositiva" role="group" aria-roledescription="progetto" aria-label="3 di 5">
+          <picture>
+            <source type="image/webp" srcset="assets/img/progetto-3-640.webp 640w, assets/img/progetto-3-1024.webp 1024w, assets/img/progetto-3-1600.webp 1600w" sizes="(min-width: 800px) 62vw, 86vw">
+            <img src="assets/img/progetto-3-1024.jpg" srcset="assets/img/progetto-3-640.jpg 640w, assets/img/progetto-3-1024.jpg 1024w, assets/img/progetto-3-1600.jpg 1600w" sizes="(min-width: 800px) 62vw, 86vw" width="640" height="427" loading="lazy" alt="[DESCRIZIONE FOTO PROGETTO 3]">
+          </picture>
+          <div class="diapositiva__testo">
+            <h3>[NOME PROGETTO 3]</h3>
+            <p>[Descrizione del progetto in una riga]</p>
+          </div>
+        </li>
+        <li class="diapositiva" role="group" aria-roledescription="progetto" aria-label="4 di 5">
+          <picture>
+            <source type="image/webp" srcset="assets/img/progetto-4-640.webp 640w, assets/img/progetto-4-1024.webp 1024w, assets/img/progetto-4-1600.webp 1600w" sizes="(min-width: 800px) 62vw, 86vw">
+            <img src="assets/img/progetto-4-1024.jpg" srcset="assets/img/progetto-4-640.jpg 640w, assets/img/progetto-4-1024.jpg 1024w, assets/img/progetto-4-1600.jpg 1600w" sizes="(min-width: 800px) 62vw, 86vw" width="640" height="427" loading="lazy" alt="[DESCRIZIONE FOTO PROGETTO 4]">
+          </picture>
+          <div class="diapositiva__testo">
+            <h3>[NOME PROGETTO 4]</h3>
+            <p>[Descrizione del progetto in una riga]</p>
+          </div>
+        </li>
+        <li class="diapositiva" role="group" aria-roledescription="progetto" aria-label="5 di 5">
+          <picture>
+            <source type="image/webp" srcset="assets/img/progetto-5-640.webp 640w, assets/img/progetto-5-1024.webp 1024w, assets/img/progetto-5-1600.webp 1600w" sizes="(min-width: 800px) 62vw, 86vw">
+            <img src="assets/img/progetto-5-1024.jpg" srcset="assets/img/progetto-5-640.jpg 640w, assets/img/progetto-5-1024.jpg 1024w, assets/img/progetto-5-1600.jpg 1600w" sizes="(min-width: 800px) 62vw, 86vw" width="640" height="427" loading="lazy" alt="[DESCRIZIONE FOTO PROGETTO 5]">
+          </picture>
+          <div class="diapositiva__testo">
+            <h3>[NOME PROGETTO 5]</h3>
+            <p>[Descrizione del progetto in una riga]</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section class="contatti" id="contatti" aria-labelledby="contatti-titolo">
-      <div class="contatti__foto">
-        <picture>
-          <source type="image/webp" srcset="assets/img/contatti-macerata-960.webp 960w, assets/img/contatti-macerata-1600.webp 1600w" sizes="100vw">
-          <img src="assets/img/contatti-macerata-1600.jpg" srcset="assets/img/contatti-macerata-960.jpg 960w, assets/img/contatti-macerata-1600.jpg 1600w" sizes="100vw" width="960" height="719" loading="lazy" alt="Panorama di Macerata con le torri e le cupole del centro storico">
-        </picture>
-      </div>
-      <div class="scheda" data-entra>
+      <div class="contatti__recapiti" data-entra>
         <h2 id="contatti-titolo">Contatti</h2>
-        <address class="scheda__recapiti">
+        <address>
+          <p class="contatti__diretti"><a href="tel:+39073335561">0733 35561</a><br><a href="mailto:info@gsa-servizi.com">info@gsa-servizi.com</a></p>
           <p>GSA Servizi S.r.l.<br>C.da Pieve 8/D, 62100 Macerata (MC)</p>
-          <p><a href="tel:+39073335561">0733 35561</a><br><a href="mailto:info@gsa-servizi.com">info@gsa-servizi.com</a></p>
           <p><a class="collegamento" href="https://www.google.com/maps/search/?api=1&amp;query=C.da%20Pieve%208%2FD%2C%2062100%20Macerata%20MC" target="_blank" rel="noopener">Apri in Maps</a></p>
         </address>
-
-        <!-- [SERVIZIO MODULO: da scegliere, es. Web3Forms o Formspree].
-             Una volta scelto: mettere l'indirizzo del servizio in action e la chiave nel campo nascosto. -->
-        <form class="modulo" action="" method="post" data-modulo>
-          <div class="campo">
-            <label for="nome">Nome</label>
-            <input id="nome" name="nome" type="text" autocomplete="name" required>
-          </div>
-          <div class="campo">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="campo">
-            <label for="messaggio">Messaggio</label>
-            <textarea id="messaggio" name="messaggio" rows="4" required></textarea>
-          </div>
-          <div class="campo campo--trappola" aria-hidden="true">
-            <label for="sito">Lasciare vuoto</label>
-            <input id="sito" name="sito" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <button class="pulsante pulsante--pieno" type="submit">Invia messaggio</button>
-          <p class="modulo__nota">Inviando il modulo dichiaro di aver letto l'<a href="privacy.html">informativa privacy</a>.</p>
-          <p class="modulo__esito" role="status" aria-live="polite" data-esito></p>
-        </form>
       </div>
+
+      <!-- [SERVIZIO MODULO: da scegliere, es. Web3Forms o Formspree].
+           Una volta scelto: mettere l'indirizzo del servizio in action e la chiave nel campo nascosto. -->
+      <form class="modulo" action="" method="post" data-modulo>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label for="messaggio">Messaggio</label>
+          <textarea id="messaggio" name="messaggio" rows="4" required></textarea>
+        </div>
+        <div class="campo campo--trappola" aria-hidden="true">
+          <label for="sito">Lasciare vuoto</label>
+          <input id="sito" name="sito" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="pulsante pulsante--pieno" type="submit">Invia messaggio</button>
+        <p class="modulo__nota">Inviando il modulo dichiaro di aver letto l'<a href="privacy.html">informativa privacy</a>.</p>
+        <p class="modulo__esito" role="status" aria-live="polite" data-esito></p>
+      </form>
     </section>
   </main>
 
@@ -381,7 +352,7 @@
     <div class="piede__legale">
       <p>© 2026 GSA Servizi S.r.l. · Il sito usa solo cookie tecnici.</p>
       <!-- CREDITI FOTO: da togliere quando le foto saranno sostituite con quelle di GSA. -->
-      <p class="piede__crediti">Foto: Pieter Delicaat (CC BY-SA 4.0), Rubin Observatory/NSF/AURA (CC BY 4.0), Abraham Sobkowski OFM (CC BY-SA 3.0 e 4.0), Michael Barera (CC BY-SA 4.0), Vasyatka1 (CC BY-SA 4.0), Florian Gerlach (CC BY-SA 3.0), Michal Maňas (CC BY 3.0), U.S. Air Force, Franko30, W.carter (pubblico dominio), via Wikimedia Commons e rawpixel. <a href="crediti-foto.txt">Elenco completo con licenze</a></p>
+      <p class="piede__crediti">Foto: Pieter Delicaat (CC BY-SA 4.0), Tanaoy (CC BY-SA 4.0), Abraham Sobkowski OFM (CC BY-SA 3.0), Shixart1985 (CC BY 2.0), Michael Barera (CC BY-SA 4.0), Vasyatka1 (CC BY-SA 4.0), Florian Gerlach (CC BY-SA 3.0), Michal Maňas (CC BY 3.0), Uğur Gürcüoğlu, Franko30, W.carter (pubblico dominio), via Wikimedia Commons. <a href="crediti-foto.txt">Elenco completo con licenze</a></p>
     </div>
   </footer>
 

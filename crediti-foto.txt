@@ -3,30 +3,26 @@ Crediti delle fotografie usate sul sito
 
 hero-impianto: "Kleve Lüp'sche Str. Biogas PM220618 04", Pieter Delicaat, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Kleve_L%C3%BCp%27sche_Str._Biogas_PM220618_04.jpg
-numeri-struttura: "PFlow Power Lift (rubin-pflow2)", Rubin Observatory/NSF/AURA, CC BY 4.0
-  https://commons.wikimedia.org/w/index.php?curid=139263162
 chi-siamo-macerata: "PanoramaMaceraty2010f", Abraham Sobkowski OFM, CC BY-SA 3.0
   https://commons.wikimedia.org/w/index.php?curid=10703720
-servizio-realizzazione: "PFlow Power Lift (rubin-pflow3)", Rubin Observatory/NSF/AURA, CC BY 4.0
-  https://commons.wikimedia.org/w/index.php?curid=139263156
-servizio-manutenzione: "Alaska Air National Guard Staff", U.S. Air Force, CC0
-  https://www.rawpixel.com/image/4031899/photo-image-person-construction-work
+servizio-realizzazione: "Welder in a workshop (Unsplash)", Uğur Gürcüoğlu, CC0
+  https://commons.wikimedia.org/wiki/File:Welder_in_a_workshop_(Unsplash).jpg
+servizio-manutenzione: "Worker adjusts a metal lathe in a machine workshop", Shixart1985, CC BY 2.0
+  https://commons.wikimedia.org/w/index.php?curid=202119247
 servizio-trattamento: "Materials Recovery Facility April 2015 11", Michael Barera, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Materials_Recovery_Facility_April_2015_11.jpg
 servizio-energia: "Pflanzenoel-BHKW-04-offen", Franko30, pubblico dominio
   https://commons.wikimedia.org/wiki/File:Pflanzenoel-BHKW-04-offen.jpg
-progetto-1: "Kleve Knipweg Biogas PM220618 01", Pieter Delicaat, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Kleve_Knipweg_Biogas_PM220618_01.jpg
-progetto-2: "GASAG Biogas plant in Schwedt (035)", Vasyatka1, CC BY-SA 4.0
+progetto-1: "GASAG Biogas plant in Schwedt (035)", Vasyatka1, CC BY-SA 4.0
   https://commons.wikimedia.org/w/index.php?curid=62320042
+progetto-2: "TANA Shark Waste Shredder", Tanaoy, CC BY-SA 4.0
+  https://commons.wikimedia.org/w/index.php?curid=45932960
 progetto-3: "Biogas Photovoltaik Wind", Florian Gerlach (Nawaro), CC BY-SA 3.0
   https://commons.wikimedia.org/wiki/File:Biogas_Photovoltaik_Wind.jpg
 progetto-4: "Materials recovery facility 2", Michal Maňas, CC BY 3.0
   https://commons.wikimedia.org/wiki/File:Materials_recovery_facility_2.jpg
 progetto-5: "Torch-cut pipe", W.carter, CC0
   https://commons.wikimedia.org/w/index.php?curid=59356636
-contatti-macerata: "PanoramaMaceraty2010", Abraham Sobkowski OFM, CC BY-SA 4.0
-  https://commons.wikimedia.org/w/index.php?curid=9840260
 
 Le foto sono state ritagliate e ridimensionate.
-Licenze: https://creativecommons.org/licenses/by-sa/4.0/ , https://creativecommons.org/licenses/by-sa/3.0/ , https://creativecommons.org/licenses/by/4.0/ , https://creativecommons.org/licenses/by/3.0/
+Licenze: https://creativecommons.org/licenses/by/2.0/ , https://creativecommons.org/licenses/by-sa/4.0/ , https://creativecommons.org/licenses/by-sa/3.0/ , https://creativecommons.org/licenses/by/4.0/ , https://creativecommons.org/licenses/by/3.0/
