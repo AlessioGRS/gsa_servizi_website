@@ -1,0 +1,48 @@
+# Anteprima della bozza su GitHub Pages (https://alessiogrs.github.io/gsa_servizi_website/).
+# Pubblica solo i file del sito: tools/ e i file di lavoro restano fuori.
+# La chiave del modulo arriva dal secret CHIAVE_MODULO del repo, non dal codice.
+# Le pagine dell'anteprima hanno noindex, per non finire su Google al posto del sito vero.
+name: Anteprima su GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pubblicazione.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepara i file del sito
+        env:
+          CHIAVE_MODULO: ${{ secrets.CHIAVE_MODULO }}
+        run: |
+          mkdir _sito
+          cp -r index.html privacy.html favicon.svg robots.txt sitemap.xml crediti-foto.txt css js assets _sito/
+          echo "window.CHIAVE_MODULO = \"$CHIAVE_MODULO\";" > _sito/js/chiave-modulo.js
+          for pagina in _sito/index.html _sito/privacy.html; do
+            grep -q 'name="robots"' "$pagina" || sed -i 's#<head>#<head>\n  <meta name="robots" content="noindex">#' "$pagina"
+          done
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _sito
+
+      - id: pubblicazione
+        uses: actions/deploy-pages@v4
