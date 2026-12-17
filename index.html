@@ -47,6 +47,7 @@
   }
   </script>
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="js/chiave-modulo.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -279,9 +280,13 @@
         </address>
       </div>
 
-      <!-- [SERVIZIO MODULO: da scegliere, es. Web3Forms o Formspree].
-           Una volta scelto: mettere l'indirizzo del servizio in action e la chiave nel campo nascosto. -->
-      <form class="modulo" action="" method="post" data-modulo>
+      <!-- MODULO: invio tramite Web3Forms (web3forms.com). La chiave non sta qui né nel repo: main.js la prende
+           da js/chiave-modulo.js (escluso da git) e la scrive nel campo access_key. Se quel file manca, il modulo
+           dice che non è ancora attivo. Prima della pubblicazione la chiave deve essere quella creata con l'email di GSA. -->
+      <form class="modulo" action="https://api.web3forms.com/submit" method="post" data-modulo>
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="subject" value="Nuovo messaggio dal sito gsa-servizi.com">
+        <input type="hidden" name="from_name" value="Sito GSA Servizi">
         <div class="campo">
           <label for="nome">Nome</label>
           <input id="nome" name="nome" type="text" autocomplete="name" required>
@@ -296,7 +301,7 @@
         </div>
         <div class="campo campo--trappola" aria-hidden="true">
           <label for="sito">Lasciare vuoto</label>
-          <input id="sito" name="sito" type="text" tabindex="-1" autocomplete="off">
+          <input id="sito" name="botcheck" type="text" tabindex="-1" autocomplete="off">
         </div>
         <button class="pulsante pulsante--pieno" type="submit">Invia messaggio</button>
         <p class="modulo__nota">Inviando il modulo dichiaro di aver letto l'<a href="privacy.html">informativa privacy</a>.</p>

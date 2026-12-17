@@ -103,8 +103,11 @@
     // Campo trappola per lo spam: se è compilato, il messaggio non parte
     if (modulo.querySelector("#sito").value) return;
 
+    // La chiave del servizio arriva da js/chiave-modulo.js (escluso da git): senza chiave il modulo non è attivo
     var indirizzo = modulo.getAttribute("action");
-    if (!indirizzo) {
+    var chiave = modulo.querySelector("[name=access_key]");
+    chiave.value = window.CHIAVE_MODULO || "";
+    if (!indirizzo || !chiave.value) {
       esito.textContent = "Il modulo non è ancora attivo. Nel frattempo scriveteci a info@gsa-servizi.com.";
       return;
     }

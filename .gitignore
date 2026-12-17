@@ -4,6 +4,9 @@ CLAUDE.md
 .taste-skill/
 docs/
 
+# Chiave del modulo di contatto (Web3Forms): resta in locale, in produzione la crea il build
+js/chiave-modulo.js
+
 # Screenshot di riferimento appoggiati nella cartella
 /Screenshot*.png
 
