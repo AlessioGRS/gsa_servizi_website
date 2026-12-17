@@ -97,6 +97,15 @@
   if (!modulo) return;
   var esito = modulo.querySelector("[data-esito]");
 
+  // Email senza punto dopo la @ (es. mario@gmail): messaggio chiaro in italiano invece di quello generico del browser
+  var campoEmail = modulo.querySelector("#email");
+  campoEmail.addEventListener("input", function () { campoEmail.setCustomValidity(""); });
+  campoEmail.addEventListener("invalid", function () {
+    if (campoEmail.validity.patternMismatch) {
+      campoEmail.setCustomValidity("Controlla l'indirizzo email: sembra incompleto, es. nome@azienda.it");
+    }
+  });
+
   modulo.addEventListener("submit", function (evento) {
     evento.preventDefault();
 
