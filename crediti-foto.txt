@@ -19,8 +19,8 @@ progetto-2: "TANA Shark Waste Shredder", Tanaoy, CC BY-SA 4.0
   https://commons.wikimedia.org/w/index.php?curid=45932960
 progetto-3: "Biogas Photovoltaik Wind", Florian Gerlach (Nawaro), CC BY-SA 3.0
   https://commons.wikimedia.org/wiki/File:Biogas_Photovoltaik_Wind.jpg
-progetto-4: "Materials recovery facility 2", Michal Maňas, CC BY 3.0
-  https://commons.wikimedia.org/wiki/File:Materials_recovery_facility_2.jpg
+progetto-4: "Batería de captaciones neumáticas", FerranRelea, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Bater%C3%ADa_de_captaciones_neum%C3%A1ticas.jpg
 progetto-5: "Torch-cut pipe", W.carter, CC0
   https://commons.wikimedia.org/w/index.php?curid=59356636
 
