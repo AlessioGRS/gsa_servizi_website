@@ -386,8 +386,11 @@ main > .chi-siamo { scroll-margin-top: -12px; }
 }
 .servizio__icona svg { width: 28px; height: 28px; fill: currentColor; }
 
-/* Progetti: titolo e frecce in alto, foto grandi in fila che escono dal bordo destro */
-.progetti { padding-top: var(--tra-sezioni); }
+/* Progetti: titolo e conteggio in alto, foto grandi in fila che escono dal bordo destro, frecce sopra le foto */
+.progetti {
+  --quota-foto: 0.62; /* larghezza di una foto rispetto alla pagina, margini esclusi */
+  padding-top: var(--tra-sezioni);
+}
 .progetti__testa {
   display: flex;
   align-items: flex-end;
@@ -399,9 +402,24 @@ main > .chi-siamo { scroll-margin-top: -12px; }
 .progetti__testo { display: grid; gap: 24px; }
 .progetti__testo .introduzione { max-width: 40ch; }
 
-.carosello__comandi { display: flex; align-items: center; gap: 8px; flex: none; }
+.carosello { position: relative; }
+/* Riquadro alto quanto le foto (3:2), didascalie escluse: tiene le frecce a metà altezza.
+   Lascia passare i clic, che devono arrivare alle foto */
+.carosello__comandi {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: var(--margine);
+  right: var(--margine);
+  aspect-ratio: calc(3 / (2 * var(--quota-foto)));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
 .carosello__comandi[hidden] { display: none; }
-.carosello__conto { margin-right: 12px; font-variant-numeric: tabular-nums; }
+.carosello__conto { flex: none; font-variant-numeric: tabular-nums; }
+.carosello__conto:empty { display: none; }
 .carosello__freccia {
   display: grid;
   place-items: center;
@@ -412,13 +430,14 @@ main > .chi-siamo { scroll-margin-top: -12px; }
   background: var(--blu);
   color: var(--carta);
   cursor: pointer;
+  pointer-events: auto;
   transition: background-color 0.2s, transform 0.2s var(--esce);
 }
 .carosello__freccia svg { width: 24px; height: 24px; fill: currentColor; }
 .carosello__freccia:hover { background: var(--blu-vivo); }
 .carosello__freccia:active { transform: scale(0.94); }
-.carosello__freccia:focus-visible { outline-color: var(--blu); }
-.carosello__freccia:disabled { background: var(--superficie); color: var(--tenue); cursor: default; }
+.carosello__freccia:focus-visible { outline-color: var(--carta); outline-offset: -6px; }
+.carosello__freccia:disabled { visibility: hidden; } /* prima e ultima foto: resta solo la freccia utile */
 
 .carosello__binario {
   position: relative; /* la posizione delle foto si misura da qui (js/main.js) */
@@ -433,13 +452,14 @@ main > .chi-siamo { scroll-margin-top: -12px; }
 }
 .carosello__binario::-webkit-scrollbar { display: none; }
 .carosello__binario:focus-visible { outline: 3px solid var(--blu); outline-offset: 4px; }
-.diapositiva { flex: 0 0 62%; scroll-snap-align: start; }
+.diapositiva { flex: 0 0 calc(var(--quota-foto) * 100%); scroll-snap-align: start; }
 .diapositiva img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .diapositiva h3 { margin: 24px 0 8px; }
 .diapositiva p { max-width: 52ch; }
 /* Si legge solo la didascalia della foto corrente: quella accanto sarebbe tagliata dal bordo */
 .diapositiva__testo { transition: opacity 0.3s; }
 .diapositiva.fuori .diapositiva__testo { opacity: 0; }
+.diapositiva.fuori img { cursor: pointer; } /* un clic porta a quel progetto */
 
 /* Contatti: recapiti a sinistra, modulo a destra */
 .contatti {
@@ -549,7 +569,7 @@ main > .chi-siamo { scroll-margin-top: -12px; }
   .servizio__icona { left: auto; right: 0; top: auto; bottom: -24px; width: 48px; height: 48px; }
 
   .progetti__testa { margin-bottom: 32px; }
-  .diapositiva { flex-basis: 88%; }
+  .progetti { --quota-foto: 0.88; }
 
   .contatti { display: block; }
   .contatti__recapiti { margin-bottom: 48px; }
@@ -586,12 +606,11 @@ main > .chi-siamo { scroll-margin-top: -12px; }
 @keyframes avvicina { from { transform: scale(1.1); } to { transform: scale(1); } }
 
 /* Telefono: foto iniziale più alta del riquadro, così le vasche restano sopra il titolo;
-   le frecce vanno sotto il testo dei progetti */
+   il conteggio va sotto il testo dei progetti */
 @media (max-width: 560px) {
   .hero__media img,
   .hero__media video { top: -8%; height: 108%; }
   .progetti__testa { flex-direction: column; align-items: stretch; gap: 24px; }
-  .carosello__conto { margin-right: auto; }
 }
 
 @media (max-width: 560px) and (max-height: 700px) {

@@ -144,7 +144,7 @@
   });
 })();
 
-// Galleria dei progetti: frecce, conteggio e tastiera.
+// Galleria dei progetti: frecce, clic sulle foto, conteggio e tastiera.
 // Senza JavaScript la galleria resta una fila di foto da scorrere di lato.
 (function () {
   "use strict";
@@ -168,10 +168,14 @@
   }
 
   function mostra(i) {
+    var freccia = document.activeElement;
     corrente = Math.max(0, Math.min(diapositive.length - 1, i));
     conto.textContent = corrente + 1 + " di " + diapositive.length;
     precedente.disabled = corrente === 0;
     successivo.disabled = corrente === diapositive.length - 1;
+    // Alla prima e all'ultima foto la freccia usata sparisce: il focus passa all'altra
+    if (freccia === precedente && precedente.disabled) successivo.focus();
+    if (freccia === successivo && successivo.disabled) precedente.focus();
     diapositive.forEach(function (d, n) { d.classList.toggle("fuori", n !== corrente); });
   }
 
@@ -182,6 +186,11 @@
 
   precedente.addEventListener("click", function () { vaiA(corrente - 1); });
   successivo.addEventListener("click", function () { vaiA(corrente + 1); });
+  diapositive.forEach(function (d, i) {
+    d.querySelector("picture").addEventListener("click", function () {
+      if (i !== corrente) vaiA(i);
+    });
+  });
   binario.addEventListener("keydown", function (evento) {
     if (evento.key === "ArrowLeft") { evento.preventDefault(); vaiA(corrente - 1); }
     if (evento.key === "ArrowRight") { evento.preventDefault(); vaiA(corrente + 1); }
