@@ -13,7 +13,7 @@
 :root {
   /* Colori: blu e verde presi dal logo GSA, più grigio scuro e bianco */
   --carta: #ffffff;
-  --superficie: #eef2f6;
+  --verde-chiaro: #c4dfc8; /* il verde del logo schiarito: fondo dei progetti */
   --inchiostro: #1b2430;
   --tenue: #4a5565;
   --blu: #013164;
@@ -385,7 +385,8 @@ main > .chi-siamo { scroll-margin-top: -12px; }
 /* Progetti: titolo e conteggio in alto, foto corrente al centro con una vicina per lato, frecce sopra le foto */
 .progetti {
   --quota-foto: 0.62; /* larghezza di una foto rispetto alla pagina, margini esclusi */
-  padding-top: var(--tra-sezioni);
+  padding: var(--tra-sezioni) 0;
+  background: var(--verde-chiaro);
 }
 .progetti__testa {
   display: flex;
@@ -468,9 +469,7 @@ main > .chi-siamo { scroll-margin-top: -12px; }
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--colonna-gap);
   align-items: start;
-  margin-top: var(--tra-sezioni);
   padding: var(--tra-sezioni) var(--margine);
-  background: var(--superficie);
 }
 .contatti__recapiti { grid-column: 1 / 7; }
 .contatti__recapiti h2 { margin-bottom: 40px; }
