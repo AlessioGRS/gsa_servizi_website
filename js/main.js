@@ -144,71 +144,133 @@
   });
 })();
 
-// Galleria dei progetti: frecce, clic sulle foto, conteggio e tastiera.
+// Galleria dei progetti: foto corrente al centro, con la precedente e la successiva ai lati.
+// Si scorre con il dito, le frecce, la tastiera o un clic sulle foto ai lati, e gira in tondo.
 // Senza JavaScript la galleria resta una fila di foto da scorrere di lato.
 (function () {
   "use strict";
   var carosello = document.querySelector("[data-carosello]");
   if (!carosello) return;
   var binario = carosello.querySelector("[data-binario]");
-  var diapositive = Array.prototype.slice.call(binario.children);
   var conto = carosello.querySelector("[data-conto]");
-  var precedente = carosello.querySelector("[data-precedente]");
-  var successivo = carosello.querySelector("[data-successivo]");
-  var corrente = 0;
+  var originali = Array.prototype.slice.call(binario.children);
+  var totale = originali.length;
+  var COPIE = 2; // foto ripetute a ogni estremo: così anche la prima e l'ultima hanno una vicina per lato
 
-  if (diapositive.length < 2) return;
+  if (totale < 2) return;
   carosello.querySelector("[data-comandi]").hidden = false;
 
-  // Posizione di scorrimento che porta la foto i al margine sinistro
-  // (le ultime si fermano dove finisce la fila)
-  function posizione(i) {
-    var fine = binario.scrollWidth - binario.clientWidth;
-    return Math.min(diapositive[i].offsetLeft - diapositive[0].offsetLeft, fine);
+  function copia(diapositiva) {
+    var c = diapositiva.cloneNode(true);
+    c.setAttribute("aria-hidden", "true");
+    return c;
+  }
+  originali.slice(-COPIE).forEach(function (d) { binario.insertBefore(copia(d), originali[0]); });
+  originali.slice(0, COPIE).forEach(function (d) { binario.appendChild(copia(d)); });
+
+  // Da qui in poi "posto" è la posizione nella fila, copie comprese
+  var fila = Array.prototype.slice.call(binario.children);
+  var posto = COPIE;
+
+  function progetto(p) { return (p - COPIE + totale) % totale; }
+
+  // Scorrimento che porta al centro la foto nel posto p
+  function centro(p) {
+    var foto = fila[p].getBoundingClientRect(); // misure con i decimali: ai lati restano gli stessi pixel
+    var vista = binario.getBoundingClientRect();
+    var x = binario.scrollLeft + foto.left + foto.width / 2 - vista.left - vista.width / 2;
+    return Math.max(0, Math.min(x, binario.scrollWidth - binario.clientWidth));
   }
 
-  function mostra(i) {
-    var freccia = document.activeElement;
-    corrente = Math.max(0, Math.min(diapositive.length - 1, i));
-    conto.textContent = corrente + 1 + " di " + diapositive.length;
-    precedente.disabled = corrente === 0;
-    successivo.disabled = corrente === diapositive.length - 1;
-    // Alla prima e all'ultima foto la freccia usata sparisce: il focus passa all'altra
-    if (freccia === precedente && precedente.disabled) successivo.focus();
-    if (freccia === successivo && successivo.disabled) precedente.focus();
-    diapositive.forEach(function (d, n) { d.classList.toggle("fuori", n !== corrente); });
+  function mostra(p) {
+    posto = p;
+    var testo = progetto(p) + 1 + " di " + totale;
+    if (conto.textContent !== testo) conto.textContent = testo;
+    fila.forEach(function (d, n) { d.classList.toggle("fuori", progetto(n) !== progetto(p)); });
   }
 
-  function vaiA(i) {
-    mostra(i);
-    binario.scrollTo({ left: posizione(corrente) });
+  function saltaA(p) {
+    mostra(p);
+    binario.scrollTo({ left: centro(p), behavior: "instant" });
   }
 
-  precedente.addEventListener("click", function () { vaiA(corrente - 1); });
-  successivo.addEventListener("click", function () { vaiA(corrente + 1); });
-  diapositive.forEach(function (d, i) {
+  // Se la foto al centro è una copia, passa all'originale: sono identiche e il salto non si vede
+  function tornaAgliOriginali() {
+    var originale = progetto(posto) + COPIE;
+    if (originale !== posto) saltaA(originale);
+  }
+
+  function vaiA(p) {
+    mostra(p);
+    binario.scrollTo({ left: centro(p) });
+  }
+  function sposta(passo) {
+    tornaAgliOriginali();
+    vaiA(posto + passo);
+  }
+
+  carosello.querySelector("[data-precedente]").addEventListener("click", function () { sposta(-1); });
+  carosello.querySelector("[data-successivo]").addEventListener("click", function () { sposta(1); });
+  fila.forEach(function (d, p) {
     d.querySelector("picture").addEventListener("click", function () {
-      if (i !== corrente) vaiA(i);
+      if (p !== posto) vaiA(p);
     });
   });
   binario.addEventListener("keydown", function (evento) {
-    if (evento.key === "ArrowLeft") { evento.preventDefault(); vaiA(corrente - 1); }
-    if (evento.key === "ArrowRight") { evento.preventDefault(); vaiA(corrente + 1); }
+    if (evento.key === "ArrowLeft") { evento.preventDefault(); sposta(-1); }
+    if (evento.key === "ArrowRight") { evento.preventDefault(); sposta(1); }
   });
 
-  // Dopo uno scorrimento con il dito o il mouse: la foto corrente è la più vicina al margine
-  var attesa;
-  binario.addEventListener("scroll", function () {
-    clearTimeout(attesa);
-    attesa = setTimeout(function () {
-      var vicina = 0;
-      diapositive.forEach(function (_, i) {
-        var scarto = Math.abs(posizione(i) - binario.scrollLeft);
-        if (scarto < Math.abs(posizione(vicina) - binario.scrollLeft)) vicina = i;
-      });
-      mostra(vicina);
-    }, 120);
-  }, { passive: true });
-  window.addEventListener("resize", function () { vaiA(corrente); });
-  mostra(0);
+  // A scorrimento finito (e dito alzato): la foto corrente è la più vicina al centro.
+  // "Finito" = fermo da 120 ms e da 10 fotogrammi, così un rallentamento del browser non sembra un arrivo
+  var controllo = 0;
+  var dito = false;
+  function aspettaFine() {
+    cancelAnimationFrame(controllo);
+    if (dito) return;
+    var ultima = binario.scrollLeft;
+    var inizio = performance.now();
+    var fotogrammi = 0;
+    controllo = requestAnimationFrame(function controlla() {
+      if (binario.scrollLeft !== ultima) {
+        ultima = binario.scrollLeft;
+        inizio = performance.now();
+        fotogrammi = 0;
+      }
+      fotogrammi += 1;
+      if (fotogrammi < 10 || performance.now() - inizio < 120) {
+        controllo = requestAnimationFrame(controlla);
+        return;
+      }
+      var distanze = fila.map(function (_, p) { return Math.abs(centro(p) - ultima); });
+      mostra(distanze.indexOf(Math.min.apply(null, distanze)));
+      if (distanze[posto] > 0.75) saltaA(posto); // l'animazione a volte si ferma un pixel prima
+      tornaAgliOriginali();
+    });
+  }
+  binario.addEventListener("scroll", aspettaFine, { passive: true });
+  binario.addEventListener("touchstart", function () { dito = true; cancelAnimationFrame(controllo); }, { passive: true });
+  ["touchend", "touchcancel"].forEach(function (nome) {
+    binario.addEventListener(nome, function (evento) { dito = evento.touches.length > 0; aspettaFine(); }, { passive: true });
+  });
+
+  // Solo se cambia la larghezza: sui telefoni l'altezza cambia anche quando sparisce la barra del browser
+  var larghezza = binario.clientWidth;
+  window.addEventListener("resize", function () {
+    if (binario.clientWidth === larghezza) return;
+    larghezza = binario.clientWidth;
+    saltaA(posto);
+  });
+
+  // Quando la galleria arriva in vista carica tutte le foto, così nel giro non si vedono vuoti
+  if ("IntersectionObserver" in window) {
+    var vista = new IntersectionObserver(function (voci) {
+      if (!voci.some(function (v) { return v.isIntersecting; })) return;
+      binario.querySelectorAll("img").forEach(function (img) { img.loading = "eager"; });
+      vista.disconnect();
+    });
+    vista.observe(binario);
+  }
+
+  saltaA(COPIE);
 })();

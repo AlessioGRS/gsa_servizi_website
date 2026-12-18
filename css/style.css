@@ -382,7 +382,7 @@ main > .chi-siamo { scroll-margin-top: -12px; }
 }
 .servizio__icona svg { width: 28px; height: 28px; fill: currentColor; }
 
-/* Progetti: titolo e conteggio in alto, foto grandi in fila che escono dal bordo destro, frecce sopra le foto */
+/* Progetti: titolo e conteggio in alto, foto corrente al centro con una vicina per lato, frecce sopra le foto */
 .progetti {
   --quota-foto: 0.62; /* larghezza di una foto rispetto alla pagina, margini esclusi */
   padding-top: var(--tra-sezioni);
@@ -433,22 +433,27 @@ main > .chi-siamo { scroll-margin-top: -12px; }
 .carosello__freccia:hover { background: var(--blu-vivo); }
 .carosello__freccia:active { transform: scale(0.94); }
 .carosello__freccia:focus-visible { outline-color: var(--carta); outline-offset: -6px; }
-.carosello__freccia:disabled { visibility: hidden; } /* prima e ultima foto: resta solo la freccia utile */
 
 .carosello__binario {
   position: relative; /* la posizione delle foto si misura da qui (js/main.js) */
   display: flex;
   gap: var(--colonna-gap);
+  gap: round(var(--colonna-gap), 1px);
   padding: 0 var(--margine);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-padding-left: var(--margine);
   scroll-behavior: smooth;
   scrollbar-width: none;
 }
 .carosello__binario::-webkit-scrollbar { display: none; }
 .carosello__binario:focus-visible { outline: 3px solid var(--blu); outline-offset: 4px; }
-.diapositiva { flex: 0 0 calc(var(--quota-foto) * 100%); scroll-snap-align: start; }
+.diapositiva {
+  flex: 0 0 calc(var(--quota-foto) * 100%);
+  /* Stessa larghezza, ma con lo spazio a ogni lato in pixel interi: le due foto vicine si vedono in parti uguali */
+  flex-basis: calc(100% + 2 * var(--margine) - 2 * round(50% + var(--margine) - var(--quota-foto) * 50%, 1px));
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
 .diapositiva img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .diapositiva h3 { margin: 24px 0 8px; }
 .diapositiva p { max-width: 52ch; }
@@ -566,6 +571,7 @@ main > .chi-siamo { scroll-margin-top: -12px; }
 
   .progetti__testa { margin-bottom: 32px; }
   .progetti { --quota-foto: 0.88; }
+  .carosello__comandi { display: none; } /* qui si scorre con il dito */
 
   .contatti { display: block; }
   .contatti__recapiti { margin-bottom: 48px; }
@@ -591,7 +597,8 @@ main > .chi-siamo { scroll-margin-top: -12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html,
+  .carosello__binario { scroll-behavior: auto; }
   .js [data-entra] { opacity: 0; transition: opacity 0.4s; }
   .js [data-entra].visibile { opacity: 1; }
   .pulsante:hover { transform: none; }
