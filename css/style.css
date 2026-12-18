@@ -285,10 +285,6 @@ main > section:not(.hero) { scroll-margin-top: calc(48px - var(--tra-sezioni)); 
 .hero__piede .pulsante { flex: none; white-space: nowrap; }
 .hero__frase { max-width: 62ch; text-wrap: balance; font-size: var(--t-lead); line-height: 1.4; }
 
-/* Avviso della bozza: da togliere alla pubblicazione insieme alla riga in index.html */
-.avviso-bozza { padding: 14px var(--margine); background: var(--superficie); font-size: var(--t-piccolo); }
-.avviso-bozza strong { font-weight: 600; }
-
 /* Schermi bassi (portatili piccoli): titolo più contenuto e vasche ancora visibili sopra */
 @media (min-width: 801px) and (max-height: 760px) {
   .hero__titolo { font-size: min(var(--t-display), 11.5vh); }
